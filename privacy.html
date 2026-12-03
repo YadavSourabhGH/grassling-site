@@ -17,11 +17,12 @@
 <body>
 <main>
   <h1>🌱 Grassling — Privacy Policy</h1>
-  <p class="muted">Last updated: December 2, 2026 · Developer: Arcline</p>
+  <p class="muted">Last updated: December 4, 2026 · Developer: Arcline</p>
 
   <div class="card">
-    <strong>The short version:</strong> Grassling has no account, no servers, no ads and no analytics.
-    Everything the app reads is processed on your phone and stays on your phone.
+    <strong>The short version:</strong> Grassling has no account, no ads and no analytics.
+    Your health, sleep and screen-time data is processed on your phone and never leaves it.
+    Your exact location never leaves your phone either: to find nearby places and the weather, only a rounded area (about 1 km) is sent.
   </div>
 
   <h2>What Grassling reads</h2>
@@ -29,21 +30,32 @@
   <ul>
     <li><strong>Steps and sleep sessions</strong> from Health Connect (read-only), to calculate your pet's Energy and Rest.</li>
     <li><strong>App usage statistics</strong> (Android "usage access"), to calculate total screen time, phone pickups and long scrolling sessions for your pet's Calm, and to show your top apps for the day inside the app.</li>
-    <li><strong>Notifications permission</strong>, to send at most a morning check-in and a bedtime reminder, plus optional pet moments.</li>
+    <li><strong>Notifications permission</strong>, to send at most a morning letter or check-in and a bedtime reminder, plus optional pet moments.</li>
+    <li><strong>Location (approximate or precise, only while the app is open)</strong>, for Grass Quests and weather. Grassling never asks for background location.</li>
   </ul>
   <p>Every permission is optional. The app still works without them.</p>
 
   <h2>What Grassling stores</h2>
   <p>Daily totals (for example "6,840 steps", "2h 10m screen time"), your habits, your pet, coins and items are saved in a single file inside the app's private storage on your phone. Detailed per-app usage is limited to the top five apps per day and is never sent anywhere.</p>
 
-  <h2>What Grassling shares</h2>
-  <p><strong>Nothing.</strong> Grassling does not transmit health data, usage data or any personal information to the developer or to third parties. There is no account, no cloud sync, no advertising SDK and no analytics SDK.</p>
+  <h2>What Grassling sends, and to whom</h2>
+  <p>Grassling never transmits health data (steps, sleep) or screen-time data to anyone. There is no account, no cloud sync, no advertising SDK and no analytics SDK. A few features need the internet:</p>
+  <ul>
+    <li><strong>Grass Quests (nearby places).</strong> If you allow location, the app rounds your position to an area of about 1 km and asks
+      <a href="https://wiki.openstreetmap.org/wiki/Overpass_API">OpenStreetMap's Overpass API</a> for public places (parks, cafés, libraries…) in that area.
+      Your exact position is used only on your phone, to measure distances and to check you in at a stop. It is never sent or stored.</li>
+    <li><strong>Weather.</strong> The same rounded area is sent to <a href="https://open-meteo.com/en/terms">Open-Meteo</a> to get the local weather.</li>
+    <li><strong>Pika AI (Grassling Pro only, when you tap it).</strong> To write an AI day plan, the app sends Arcline's server (a Cloudflare Worker) your pet's name and species, the vibe and time of day you picked, the weather label, and the names, types and distances of the nearby public places. For the AI morning letter it sends your pet's name, species and age, the weather label, the weekday, your streak, the names of habits you completed yesterday and your focus minutes.
+      Arcline's server passes this to <a href="https://groq.com/privacy-policy/">Groq</a>, which generates the text, and returns it to the app. No location, health, sleep or screen-time data is ever sent.
+      The server also receives a random install ID (to apply daily limits) and your Google Play purchase token (to confirm Pro). It stores only per-install daily counters, which expire after 2 days, and a one-way hash of verified purchase tokens. Arcline does not use this data for anything else.</li>
+  </ul>
+  <p>Places data © OpenStreetMap contributors (ODbL). Weather data by Open-Meteo (CC BY 4.0).</p>
   <p>Data leaves your phone only when <em>you</em> choose to: for example when you share a pet card image or export your data file using Android's share sheet.</p>
 
   <h2>Health Connect</h2>
   <p>Grassling's use of data received from Health Connect adheres to the
   <a href="https://support.google.com/googleplay/android-developer/answer/9888170">Health Connect Permissions policy</a>,
-  including the Limited Use requirements. Health data is used only to power in-app pet features, is never used for advertising, is never sold, and is never transferred.</p>
+  including the Limited Use requirements. Health data is used only to power in-app pet features, is never used for advertising, is never sold, and is never transferred, including to AI services.</p>
 
   <h2>Purchases</h2>
   <p>Grassling Pro is a one-time purchase processed by Google Play. The developer never sees your payment details. Google's privacy policy applies to the purchase.</p>
