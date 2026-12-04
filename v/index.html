@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Grassling wants to visit you</title>
+<meta name="robots" content="noindex">
+<style>
+body{font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#fbf5ea;color:#2b2233;margin:0}
+main{max-width:520px;margin:0 auto;padding:40px 22px;text-align:center}
+.card{background:#fffdf8;border:3px solid #2b2233;border-radius:28px;padding:28px 22px;box-shadow:0 5px 0 #dfd0b6}
+h1{font-size:28px;margin:12px 0 6px}p{color:#6e6479;line-height:1.5}
+.btn{display:block;margin:18px 0 0;padding:16px;border-radius:18px;background:#4cb963;color:#fff;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 5px 0 #2f8a42}
+.ghost{display:block;margin-top:14px;color:#2f8a42;font-weight:800;text-decoration:none}
+.pet{font-size:64px}
+</style></head>
+<body><main><div class="card">
+<div class="pet">🌱</div>
+<h1 id="t">A Grassling wants to visit!</h1>
+<p id="s">Open this in the Grassling app and their pet will hang out in your room for 3 hours.</p>
+<a class="btn" id="open" href="#">Open in Grassling</a>
+<a class="ghost" href="https://play.google.com/store/apps/details?id=com.arcline.grassling">Don't have it? Get Grassling on Google Play</a>
+</div>
+<p style="font-size:13px;margin-top:22px">Visit passes only carry a pet's name and look. Nothing is stored on this site.</p>
+</main>
+<script>
+(function(){
+  var h = location.hash.replace(/^#/, '');
+  var m = h.match(/g1\.[A-Za-z0-9_-]+/);
+  if (!m) { document.getElementById('open').style.display='none'; return; }
+  var code = m[0];
+  try {
+    var b = code.slice(3).replace(/-/g,'+').replace(/_/g,'/'); while (b.length % 4) b += '=';
+    var f = decodeURIComponent(escape(atob(b))).split('|');
+    var names = {pebble:'Pebble',whisk:'Whisk',clover:'Clover',wisp:'Wisp',nova:'Nova'};
+    if (f.length >= 10) {
+      document.getElementById('t').textContent = f[2] + ' wants to visit you!';
+      document.getElementById('s').textContent = f[2] + ' the ' + (names[f[3]]||'Grassling') + ' (day ' + f[9] + ') will hang out in your room for 3 hours. Open in Grassling to say hi.';
+    }
+  } catch (e) {}
+  var ua = navigator.userAgent || '';
+  var link = /Android/i.test(ua)
+    ? 'intent://visit/' + code + '#Intent;scheme=grassling;package=com.arcline.grassling;end'
+    : 'grassling://visit/' + code;
+  document.getElementById('open').href = link;
+})();
+</script>
+</body></html>

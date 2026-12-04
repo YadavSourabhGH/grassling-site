@@ -32,6 +32,7 @@
     <li><strong>App usage statistics</strong> (Android "usage access"), to calculate total screen time, phone pickups and long scrolling sessions for your pet's Calm, and to show your top apps for the day inside the app.</li>
     <li><strong>Notifications permission</strong>, to send at most a morning letter or check-in and a bedtime reminder, plus optional pet moments.</li>
     <li><strong>Location (approximate or precise, only while the app is open)</strong>, for Grass Quests and weather. Grassling never asks for background location.</li>
+    <li><strong>Motion sensor</strong> (only while Phone-down mode is open), to notice when the phone is lying face down. Readings are used in the moment and never stored.</li>
   </ul>
   <p>Every permission is optional. The app still works without them.</p>
 
@@ -50,6 +51,13 @@
       The server also receives a random install ID (to apply daily limits) and your Google Play purchase token (to confirm Pro). It stores only per-install daily counters, which expire after 2 days, and a one-way hash of verified purchase tokens. Arcline does not use this data for anything else.</li>
   </ul>
   <p>Places data © OpenStreetMap contributors (ODbL). Weather data by Open-Meteo (CC BY 4.0).</p>
+  <h2>Pet visits, stickers and the live wallpaper</h2>
+  <ul>
+    <li><strong>Visit passes (QR codes).</strong> A pass contains only your pet's name, species, stage, form, worn outfits, its age in days and a short random code derived on your phone. It is shown on your screen or sent as a link only when you choose to. When a friend scans it, their app saves that same information so the visitor can appear in their room. Arcline has no server for visits and never sees them. The link opens a static page that reads the pass in your browser and stores nothing.</li>
+    <li><strong>Scanning a pass</strong> uses Google's code scanner in Google Play services. Grassling never gets camera access; it only receives the scanned text.</li>
+    <li><strong>WhatsApp stickers.</strong> When you tap "Add to WhatsApp", sticker images of your pet are made on your phone and handed to WhatsApp through Android. No other data is shared.</li>
+    <li><strong>Live wallpaper</strong> runs entirely on your phone.</li>
+  </ul>
   <p>Data leaves your phone only when <em>you</em> choose to: for example when you share a pet card image or export your data file using Android's share sheet.</p>
 
   <h2>Health Connect</h2>
