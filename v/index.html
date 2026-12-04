@@ -18,7 +18,7 @@ h1{font-size:28px;margin:12px 0 6px}p{color:#6e6479;line-height:1.5}
 <a class="btn" id="open" href="#">Open in Grassling</a>
 <a class="ghost" href="https://play.google.com/store/apps/details?id=com.arcline.grassling">Don't have it? Get Grassling on Google Play</a>
 </div>
-<p style="font-size:13px;margin-top:22px">Visit passes only carry a pet's name and look. Nothing is stored on this site.</p>
+<p style="font-size:13px;margin-top:22px">Passes only carry a pet's name and look (and a friend invite). Nothing is stored on this site.</p>
 </main>
 <script>
 (function(){
@@ -26,19 +26,21 @@ h1{font-size:28px;margin:12px 0 6px}p{color:#6e6479;line-height:1.5}
   var m = h.match(/g1\.[A-Za-z0-9_-]+/);
   if (!m) { document.getElementById('open').style.display='none'; return; }
   var code = m[0];
+  var inv = h.match(/f\.[A-Z2-9]{10}/);
+  var full = inv ? code + '~' + inv[0] : code;
   try {
     var b = code.slice(3).replace(/-/g,'+').replace(/_/g,'/'); while (b.length % 4) b += '=';
     var f = decodeURIComponent(escape(atob(b))).split('|');
     var names = {pebble:'Pebble',whisk:'Whisk',clover:'Clover',wisp:'Wisp',nova:'Nova'};
     if (f.length >= 10) {
-      document.getElementById('t').textContent = f[2] + ' wants to visit you!';
-      document.getElementById('s').textContent = f[2] + ' the ' + (names[f[3]]||'Grassling') + ' (day ' + f[9] + ') will hang out in your room for 3 hours. Open in Grassling to say hi.';
+      document.getElementById('t').textContent = inv ? f[2] + ' wants to be friends!' : f[2] + ' wants to visit you!';
+      document.getElementById('s').textContent = f[2] + ' the ' + (names[f[3]]||'Grassling') + ' (day ' + f[9] + ') will hang out in your room for 3 hours' + (inv ? ' and you\'ll be Grassling friends: poke each other, send treats and visit.' : '. Open in Grassling to say hi.');
     }
   } catch (e) {}
   var ua = navigator.userAgent || '';
   var link = /Android/i.test(ua)
-    ? 'intent://visit/' + code + '#Intent;scheme=grassling;package=com.arcline.grassling;end'
-    : 'grassling://visit/' + code;
+    ? 'intent://visit/' + full + '#Intent;scheme=grassling;package=com.arcline.grassling;end'
+    : 'grassling://visit/' + full;
   document.getElementById('open').href = link;
 })();
 </script>

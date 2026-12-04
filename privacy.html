@@ -17,10 +17,10 @@
 <body>
 <main>
   <h1>🌱 Grassling — Privacy Policy</h1>
-  <p class="muted">Last updated: December 4, 2026 · Developer: Arcline</p>
+  <p class="muted">Last updated: December 4, 2026 (friends) · Developer: Arcline</p>
 
   <div class="card">
-    <strong>The short version:</strong> Grassling has no account, no ads and no analytics.
+    <strong>The short version:</strong> Grassling has no account, no ads and no analytics. If you add friends, only your pet card (pet name, look, mood and streak) is shared with them.
     Your health, sleep and screen-time data is processed on your phone and never leaves it.
     Your exact location never leaves your phone either: to find nearby places and the weather, only a rounded area (about 1 km) is sent.
   </div>
@@ -51,9 +51,18 @@
       The server also receives a random install ID (to apply daily limits) and your Google Play purchase token (to confirm Pro). It stores only per-install daily counters, which expire after 2 days, and a one-way hash of verified purchase tokens. Arcline does not use this data for anything else.</li>
   </ul>
   <p>Places data © OpenStreetMap contributors (ODbL). Weather data by Open-Meteo (CC BY 4.0).</p>
+  <h2>Friends</h2>
+  <p>Friends are optional. The first time you open Friends, Arcline's server (the same Cloudflare Worker) creates a random friend ID for your app, protected by a secret that only your phone knows. It stores:</p>
+  <ul>
+    <li><strong>Your pet card:</strong> your pet's name, species, stage, form, worn outfits, its current mood, your streak and whether you have Pro. Your friends can see this. Nothing else about you is shared: never steps, sleep, screen time, habits, location or any contact details.</li>
+    <li><strong>Who your friends are:</strong> pairs of friend IDs, created only when someone opens your invite (a QR code or link you chose to share, valid for 7 days). You can remove a friend at any time.</li>
+    <li><strong>Pokes, treats and visits</strong> you send, kept only until your friend's app picks them up (and deleted after 14 days at most), plus short timers that limit how often they can be sent.</li>
+  </ul>
+  <p>There is no chat and no search for other players. Friend data for apps that haven't opened Grassling for 60 days is deleted automatically. You can delete all of it at any time in Friends → <code>Delete my friend data</code>.</p>
+
   <h2>Pet visits, stickers and the live wallpaper</h2>
   <ul>
-    <li><strong>Visit passes (QR codes).</strong> A pass contains only your pet's name, species, stage, form, worn outfits, its age in days and a short random code derived on your phone. It is shown on your screen or sent as a link only when you choose to. When a friend scans it, their app saves that same information so the visitor can appear in their room. Arcline has no server for visits and never sees them. The link opens a static page that reads the pass in your browser and stores nothing.</li>
+    <li><strong>Visit passes (QR codes).</strong> A pass contains only your pet's name, species, stage, form, worn outfits, its age in days and a short random code derived on your phone. It is shown on your screen or sent as a link only when you choose to. When a friend scans it, their app saves that same information so the visitor can appear in their room. Scanned passes never go through Arcline's server. If the pass also carries a friend invite, the two apps become friends as described under Friends. The link opens a static page that reads the pass in your browser and stores nothing.</li>
     <li><strong>Scanning a pass</strong> uses Google's code scanner (ML Kit in Google Play services). Grassling never gets camera access; it only receives the scanned text. When you use the scanner, Google may collect device information (such as model and OS version) and error and performance diagnostics to run and improve it, as described in <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a>. You can also scan a pass with your phone's camera app instead.</li>
     <li><strong>WhatsApp stickers.</strong> When you tap "Add to WhatsApp", sticker images of your pet are made on your phone and handed to WhatsApp through Android. No other data is shared.</li>
     <li><strong>Live wallpaper</strong> runs entirely on your phone.</li>
